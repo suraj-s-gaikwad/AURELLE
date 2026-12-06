@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AURELLE | Luxury Hair Accessories – Claw Clips, Scrunchies &amp; More</title>
+  <meta name="description" content="AURELLE – The Art of Hair. Luxury hair accessories: tortoiseshell claw clips, satin scrunchies, pearl hair pins, barrettes, hair bows, headbands and crystal hair combs." />
+  <meta name="keywords" content="luxury hair accessories, claw clips, satin scrunchies, pearl hair pins, barrettes, hair bows, headbands, hair combs, bridal hair accessories, India" />
+  <link rel="canonical" href="https://www.aurellehair.com/" />
+  <meta name="theme-color" content="#241711" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AURELLE – The Art of Hair" />
+  <meta property="og:title" content="AURELLE | Luxury Hair Accessories" />
+  <meta property="og:description" content="Little details. Beautifully you. Discover claw clips, scrunchies, pearl pins, bows and hair combs." />
+  <meta property="og:image" content="../aurelle-hair-website/assets/img/hero-hair-accessories.png" />
+  <meta property="og:url" content="https://www.aurellehair.com/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AURELLE | Luxury Hair Accessories" />
+  <meta name="twitter:description" content="Little details. Beautifully you." />
+  <meta name="twitter:image" content="../aurelle-hair-website/assets/img/hero-hair-accessories.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="../aurelle-hair-website/assets/img/hero-hair-accessories.png" fetchpriority="high" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AURELLE – The Art of Hair",
+    "url": "https://www.aurellehair.com/",
+    "logo": "https://www.aurellehair.com/assets/img/logo.svg",
+    "email": "hello@aurellehair.com",
+    "telephone": "+91 98765 43210",
+    "address": { "@type": "PostalAddress", "addressLocality": "Mumbai", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+    "sameAs": ["https://instagram.com/aurelle.hair"]
+  }
+  </script>
+
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__curtain preloader__curtain--top"></div>
+    <div class="preloader__curtain preloader__curtain--bottom"></div>
+    <canvas class="preloader__dust" id="preloaderDust"></canvas>
+    <div class="preloader__center">
+      <div class="preloader__orbit">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <svg class="preloader__mono" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldGrad)" stroke-width="1" />
+        <path d="M60 24 L86 92 M60 24 L34 92 M44 70 H76" fill="none" stroke="url(#goldGrad)" stroke-width="2.2" stroke-linecap="round" />
+        <circle cx="60" cy="24" r="4.2" fill="#F8F2E9" />
+      </svg>
+      <p class="preloader__word">
+        <span>A</span><span>U</span><span>R</span><span>E</span><span>L</span><span>L</span><span>E</span>
+      </p>
+      <p class="preloader__count"><span id="loadCount">0</span>%</p>
+    </div>
+  </div>
+
+  <!-- shared SVG defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F3DDB0" />
+        <stop offset=".5" stop-color="#D6B477" />
+        <stop offset="1" stop-color="#9C7440" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ============ CURSOR ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label" id="cursorLabel"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+  <canvas class="cursor-trail" id="cursorTrail" aria-hidden="true"></canvas>
+
+  <!-- progress -->
+  <div class="progress-line" aria-hidden="true"><span id="progressLine"></span></div>
+  <div class="progress-rail" aria-hidden="true"><span id="progressRail"></span><em id="progressNum">01</em></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <a href="#top" class="logo" aria-label="AURELLE – The Art of Hair, home">
+      <svg class="logo__mark" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+        <path d="M60 26 L84 90 M60 26 L36 90 M45 69 H75" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" />
+        <circle cx="60" cy="26" r="6" fill="#F8F2E9" />
+      </svg>
+      <span class="logo__text">
+        <strong>AURELLE</strong>
+        <small>The Art of Hair</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="nav__link">Home</a>
+      <a href="#collections" class="nav__link">Collections</a>
+      <a href="#story" class="nav__link">Our Story</a>
+      <a href="#contact" class="nav__link">Contact</a>
+    </nav>
+    <div class="header__actions">
+      <a href="#bestsellers" class="btn btn--ghost btn--sm magnetic" data-cursor="Shop">Shop Now</a>
+      <button class="icon-btn bag-toggle" id="bagToggle" aria-label="Open shopping bag" data-cursor="Bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
+        <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MENU OVERLAY ============ -->
+  <div class="menu" id="menuOverlay" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="menu__bg"></div>
+    <div class="menu__inner">
+      <div class="menu__col">
+        <p class="eyebrow">Navigate</p>
+        <ul class="menu__links">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#showcase">The Atelier</a></li>
+          <li><a href="#bestsellers">Best Sellers</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="menu__col">
+        <p class="eyebrow">Collections</p>
+        <ul class="menu__links menu__links--sm">
+          <li><a href="#collections" data-preview="claw">Claw Clips</a></li>
+          <li><a href="#collections" data-preview="scrunchie">Scrunchies</a></li>
+          <li><a href="#collections" data-preview="pin">Hair Pins</a></li>
+          <li><a href="#collections" data-preview="barrette">Barrettes</a></li>
+          <li><a href="#collections" data-preview="bow">Hair Bows</a></li>
+          <li><a href="#collections" data-preview="comb">Headbands &amp; Combs</a></li>
+        </ul>
+        <div class="menu__contact">
+          <p>hello@aurellehair.com</p>
+          <p>+91 98765 43210</p>
+          <p>Mumbai, India</p>
+        </div>
+      </div>
+    </div>
+    <div class="menu__preview crop" id="menuPreview" aria-hidden="true">
+      <img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="" />
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <div class="hero__glow"></div>
+      <div class="hero__fallback" aria-hidden="true">
+        <img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="" fetchpriority="high" />
+      </div>
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__content">
+        <p class="eyebrow hero__eyebrow"><span class="line"></span>Discover the art of hair accessories</p>
+        <h1 class="hero__title" aria-label="Little Details. Beautifully You.">
+          <span class="hero__row" data-split>Little Details.</span>
+          <span class="hero__row"><em data-split>Beautifully</em> <span data-split>You.</span></span>
+        </h1>
+        <p class="hero__desc">Elevate every hairstyle with thoughtfully designed hair accessories. From everyday essentials to statement pieces, discover beauty in every detail.</p>
+        <div class="hero__ctas">
+          <a href="#collections" class="btn btn--gold magnetic" data-cursor="Explore"><span>Explore Collection</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a href="#story" class="btn btn--ghost magnetic" data-cursor="Discover"><span>Discover Our Story</span></a>
+        </div>
+      </div>
+      <aside class="hero__meta" aria-hidden="true">
+        <p><span>01</span> Satin Scrunchie</p>
+        <p><span>02</span> Pearl Barrette</p>
+        <p><span>03</span> Golden Bow</p>
+        <p><span>04</span> Crystal Comb</p>
+      </aside>
+      <a href="#marquee" class="scroll-cue" aria-label="Scroll down">
+        <span class="scroll-cue__track"><span class="scroll-cue__pearl"></span></span>
+        <span class="scroll-cue__text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <section class="marquee" id="marquee" aria-label="Brand values">
+      <div class="marquee__row marquee__row--a" data-dir="-1">
+        <div class="marquee__track">
+          <span>Effortless Elegance</span><i>✦</i><span>Everyday Luxury</span><i>✦</i><span>Beauty in Details</span><i>✦</i><span>Made to Style</span><i>✦</i>
+          <span>Effortless Elegance</span><i>✦</i><span>Everyday Luxury</span><i>✦</i><span>Beauty in Details</span><i>✦</i><span>Made to Style</span><i>✦</i>
+        </div>
+      </div>
+      <div class="marquee__row marquee__row--b" data-dir="1">
+        <div class="marquee__track">
+          <span>Claw Clips</span><i>•</i><span>Scrunchies</span><i>•</i><span>Hair Pins</span><i>•</i><span>Barrettes</span><i>•</i><span>Hair Bows</span><i>•</i><span>Headbands</span><i>•</i><span>Hair Combs</span><i>•</i>
+          <span>Claw Clips</span><i>•</i><span>Scrunchies</span><i>•</i><span>Hair Pins</span><i>•</i><span>Barrettes</span><i>•</i><span>Hair Bows</span><i>•</i><span>Headbands</span><i>•</i><span>Hair Combs</span><i>•</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PHILOSOPHY ============ -->
+    <section class="philosophy section--light" id="philosophy" aria-labelledby="philoTitle">
+      <div class="container philosophy__grid">
+        <div class="philosophy__text">
+          <p class="eyebrow eyebrow--dark"><span class="line"></span>Our Philosophy</p>
+          <h2 class="display reveal-words" id="philoTitle">More than an accessory. <em>A little expression of you.</em></h2>
+          <p class="lead reveal">At AURELLE, we believe the smallest details make the biggest difference. Our collection celebrates individuality, effortless styling and timeless elegance through thoughtfully selected hair accessories.</p>
+          <ul class="values">
+            <li class="reveal"><span class="values__num">I</span><div><h3>Designed for Everyday Beauty</h3><p>Lightweight comfort and secure hold, made to be worn from morning coffee to evening plans.</p></div></li>
+            <li class="reveal"><span class="values__num">II</span><div><h3>Details That Make a Difference</h3><p>Glass pearls, polished acetate, mulberry-soft satin and gold-tone finishes.</p></div></li>
+            <li class="reveal"><span class="values__num">III</span><div><h3>Style Without Limits</h3><p>Buns, braids, half-ups and bridal sets — one piece, endless expressions.</p></div></li>
+          </ul>
+        </div>
+        <div class="philosophy__stack" aria-hidden="false">
+          <figure class="stack-card stack-card--1 tilt">
+            <div class="crop spot" style="--cx:695;--cy:248;--cw:470">
+              <img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Tortoiseshell acetate hair claw clip floating in warm light" loading="lazy" />
+            </div>
+            <figcaption>Tortoiseshell Claw</figcaption>
+          </figure>
+          <figure class="stack-card stack-card--2 tilt">
+            <img class="cover" src="https://images.pexels.com/photos/22469099/pexels-photo-22469099.jpeg?auto=compress&cs=tinysrgb&w=900" srcset="https://images.pexels.com/photos/22469099/pexels-photo-22469099.jpeg?auto=compress&cs=tinysrgb&w=600 600w, https://images.pexels.com/photos/22469099/pexels-photo-22469099.jpeg?auto=compress&cs=tinysrgb&w=1200 1200w" sizes="(max-width: 768px) 60vw, 26vw" alt="Clear claw clip holding long hair in golden-hour sunlight" loading="lazy" />
+            <figcaption>Golden Hour Hold</figcaption>
+          </figure>
+          <figure class="stack-card stack-card--3 tilt">
+            <div class="crop spot" style="--cx:1228;--cy:200;--cw:430">
+              <img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Blush pink satin scrunchie with soft folds" loading="lazy" />
+            </div>
+            <figcaption>Satin Scrunchie</figcaption>
+          </figure>
+        </div>
+      </div>
+      <blockquote class="quote">
+        <p class="reveal-words">“Your hair. <em>Your style.</em> Your statement.”</p>
+      </blockquote>
+    </section>
+
+    <!-- ============ COLLECTIONS (horizontal) ============ -->
+    <section class="collections" id="collections" aria-labelledby="colTitle">
+      <div class="collections__pin">
+        <div class="collections__head container">
+          <p class="eyebrow"><span class="line"></span>Shop by Collection</p>
+          <h2 class="display display--light" id="colTitle">Six ways to <em>finish</em> the look.</h2>
+          <p class="collections__hint">Scroll to explore <span>→</span></p>
+        </div>
+        <div class="collections__track" id="colTrack">
+          <article class="col-card tilt" data-cursor="Explore">
+            <span class="col-card__num">01</span>
+            <div class="col-card__img crop spot" style="--cx:695;--cy:248;--cw:470"><img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Tortoiseshell hair claw clip" loading="lazy" /></div>
+            <div class="col-card__glare"></div>
+            <div class="col-card__body"><h3>Hair Claw Clips</h3><p>Sculpted acetate that holds a twist all day.</p><a href="#bestsellers" class="link-arrow">Explore collection</a></div>
+          </article>
+          <article class="col-card tilt" data-cursor="Explore">
+            <span class="col-card__num">02</span>
+            <div class="col-card__img crop spot" style="--cx:1228;--cy:205;--cw:430"><img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Blush satin scrunchie" loading="lazy" /></div>
+            <div class="col-card__glare"></div>
+            <div class="col-card__body"><h3>Scrunchies</h3><p>Satin that glides, never tugs or creases.</p><a href="#bestsellers" class="link-arrow">Explore collection</a></div>
+          </article>
+          <article class="col-card tilt" data-cursor="Explore">
+            <span class="col-card__num">03</span>
+            <div class="col-card__img crop spot" style="--cx:707;--cy:845;--cw:400"><img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Gold slide hair pin lined with pearls" loading="lazy" /></div>
+            <div class="col-card__glare"></div>
+            <div class="col-card__body"><h3>Hair Pins</h3><p>Pearl-lined slides for the quiet finishing touch.</p><a href="#bestsellers" class="link-arrow">Explore collection</a></div>
+          </article>
+          <article class="col-card tilt" data-cursor="Explore">
+            <span class="col-card__num">04</span>
+            <div class="col-card__img crop spot" style="--cx:895;--cy:378;--cw:360"><img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Pearl and crystal floral barrette" loading="lazy" /></div>
+            <div class="col-card__glare"></div>
+            <div class="col-card__body"><h3>Barrettes</h3><p>Pearl florals and crystal leaves set in gold.</p><a href="#bestsellers" class="link-arrow">Explore collection</a></div>
+          </article>
+          <article class="col-card tilt" data-cursor="Explore">
+            <span class="col-card__num">05</span>
+            <div class="col-card__img crop spot" style="--cx:1290;--cy:452;--cw:400"><img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Polished gold bow hair clip" loading="lazy" /></div>
+            <div class="col-card__glare"></div>
+            <div class="col-card__body"><h3>Hair Bows</h3><p>Polished gold and satin bows with a soft sculpted loop.</p><a href="#bestsellers" class="link-arrow">Explore collection</a></div>
+          </article>
+          <article class="col-card tilt" data-cursor="Explore">
+            <span class="col-card__num">06</span>
+            <div class="col-card__img crop spot" style="--cx:1252;--cy:732;--cw:480"><img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="Gold hair comb with crystal leaves and pearls" loading="lazy" /></div>
+            <div class="col-card__glare"></div>
+            <div class="col-card__body"><h3>Headbands &amp; Combs</h3><p>Crystal garden combs for updos and occasions.</p><a href="#bestsellers" class="link-arrow">Explore collection</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3D SHOWCASE ============ -->
+    <section class="showcase" id="showcase" aria-labelledby="showTitle">
+      <div class="showcase__light" id="showLight"></div>
+      <div class="container showcase__head">
+        <p class="eyebrow"><span class="line"></span>The Floating Atelier</p>
+        <h2 class="display display--light" id="showTitle">Turn, <em>admire,</em> choose.</h2>
+      </div>
+      <div class="showcase__stage" id="showStage" tabindex="0" aria-roledescription="carousel" aria-label="Product carousel. Use left and right arrow keys to rotate." data-cursor="Drag">
+        <div class="showcase__ring" id="showRing"></div>
+        <div class="showcase__floor"></div>
+      </div>
+      <div class="container showcase__info">
+        <button class="round-btn magnetic" id="showPrev" aria-label="Previous product"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <div class="showcase__detail" aria-live="polite">
+          <p class="showcase__index"><span id="showIdx">01</span> / 08</p>
+          <h3 id="showName">Tortoiseshell Claw Clip</h3>
+          <p id="showDesc">Hand-polished cellulose acetate with a deep amber tortoise pattern.</p>
+          <p class="showcase__price" id="showPrice">₹1,290</p>
+          <div class="showcase__btns">
+            <button class="btn btn--gold btn--sm magnetic" id="showAdd" data-cursor="Add"><span>Add to Bag</span></button>
+            <button class="btn btn--ghost btn--sm magnetic" id="showView" data-cursor="View"><span>View Details</span></button>
+          </div>
+        </div>
+        <button class="round-btn magnetic" id="showNext" aria-label="Next product"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button>
+      </div>
+    </section>
+
+    <!-- ============ BEST SELLERS ============ -->
+    <section class="bestsellers section--light" id="bestsellers" aria-labelledby="bestTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--dark"><span class="line"></span>Best Sellers</p>
+            <h2 class="display reveal-words" id="bestTitle">Most Loved <em>Pieces</em></h2>
+          </div>
+          <p class="section-head__note reveal">Demo prices shown in INR. Free shipping across India above ₹1,499.</p>
+        </div>
+        <div class="products" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ STYLING STUDIO ============ -->
+    <section class="studio" id="studio" aria-labelledby="studioTitle">
+      <div class="container studio__grid">
+        <div class="studio__left">
+          <p class="eyebrow"><span class="line"></span>Styling Studio</p>
+          <h2 class="display display--light" id="studioTitle">One piece. <em>Five moods.</em></h2>
+          <div class="studio__tabs" role="tablist" aria-label="Styling categories">
+            <button role="tab" aria-selected="true" class="studio__tab is-active" data-i="0"><span>01</span>Everyday Casual</button>
+            <button role="tab" aria-selected="false" class="studio__tab" data-i="1"><span>02</span>Elegant Bun</button>
+            <button role="tab" aria-selected="false" class="studio__tab" data-i="2"><span>03</span>Party Ready</button>
+            <button role="tab" aria-selected="false" class="studio__tab" data-i="3"><span>04</span>Bridal Inspired</button>
+            <button role="tab" aria-selected="false" class="studio__tab" data-i="4"><span>05</span>Office Polish</button>
+          </div>
+        </div>
+        <div class="studio__right">
+          <div class="studio__frame" id="studioFrame">
+            <img id="studioImg" src="https://images.pexels.com/photos/22469099/pexels-photo-22469099.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Clear claw clip in long hair in golden sunlight" loading="lazy" />
+            <div class="studio__caption">
+              <p class="studio__kicker" id="studioKicker">Pair with · Tortoiseshell Claw Clip</p>
+              <h3 id="studioHead">Twist, clip, go.</h3>
+              <p id="studioText">A loose twist secured with a claw clip — effortless, soft and sunlit. The everyday signature.</p>
+              <button class="btn btn--gold btn--sm magnetic studio__add" id="studioAdd" data-cursor="Add"><span>Shop the look</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ART OF DETAILS ============ -->
+    <section class="details" id="details" aria-labelledby="detailsTitle">
+      <div class="details__hero">
+        <div class="details__zoom crop" style="--cx:768;--cy:512;--cw:1536">
+          <img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="AURELLE campaign: claw clips, satin scrunchie, pearl barrette, gold bow, flower clip and crystal comb floating with satin ribbons" loading="lazy" />
+        </div>
+        <h2 class="details__title" id="detailsTitle"><span>Beautifully crafted.</span><em>Effortlessly styled.</em></h2>
+      </div>
+    </section>
+
+    <!-- ============ BRAND STORY ============ -->
+    <section class="story section--light" id="story" aria-labelledby="storyTitle">
+      <div class="container story__grid">
+        <div class="story__media">
+          <div class="story__img parallax-wrap">
+            <img class="parallax" src="https://images.pexels.com/photos/6926838/pexels-photo-6926838.jpeg?auto=compress&cs=tinysrgb&w=1400" srcset="https://images.pexels.com/photos/6926838/pexels-photo-6926838.jpeg?auto=compress&cs=tinysrgb&w=800 800w, https://images.pexels.com/photos/6926838/pexels-photo-6926838.jpeg?auto=compress&cs=tinysrgb&w=1600 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Woman tying a silk ribbon around her bun in front of a mirror" loading="lazy" />
+          </div>
+          <div class="story__badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs><text><textPath href="#circ">THE ART OF HAIR • EST. 2026 • MUMBAI • </textPath></text></svg>
+            <span>A</span>
+          </div>
+        </div>
+        <div class="story__text">
+          <p class="eyebrow eyebrow--dark"><span class="line"></span>Our Story</p>
+          <h2 class="display reveal-words" id="storyTitle">Designed to make every moment <em>a little more beautiful.</em></h2>
+          <p class="reveal">AURELLE began with a simple ritual: the moment you twist your hair up, slide in a pin and catch yourself in the mirror. We design hair accessories for that moment — pieces that feel special enough for a wedding and easy enough for a Tuesday.</p>
+          <p class="reveal"><strong>Our mission</strong> is to make thoughtful, beautifully finished hair accessories part of everyday life, starting with claw clips, scrunchies, pins, barrettes, bows and combs.</p>
+          <div class="stats">
+            <div class="stat reveal"><strong><span data-count="50">0</span>+</strong><p>Unique Styles</p></div>
+            <div class="stat reveal"><strong><span data-count="100">0</span>%</strong><p>Style Inspiration</p></div>
+            <div class="stat reveal"><strong>∞</strong><p>Endless Ways to Style</p></div>
+          </div>
+          <a href="#bestsellers" class="btn btn--dark magnetic" data-cursor="Discover"><span>Discover AURELLE</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="reviews" id="reviews" aria-labelledby="revTitle">
+      <div class="container">
+        <div class="section-head section-head--light">
+          <div>
+            <p class="eyebrow"><span class="line"></span>Testimonials</p>
+            <h2 class="display display--light" id="revTitle">Little Pieces. <em>Big Love.</em></h2>
+          </div>
+          <div class="reviews__nav">
+            <button class="round-btn magnetic" id="revPrev" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button>
+            <button class="round-btn magnetic" id="revNext" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button>
+          </div>
+        </div>
+        <div class="reviews__viewport">
+          <div class="reviews__track" id="revTrack">
+            <article class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The tortoiseshell claw holds my thick hair all day without a single headache. It looks so much more expensive than it is.”</p><footer><strong>Ananya S.</strong><span>Tortoiseshell Claw Clip</span></footer></article>
+            <article class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Wore the crystal comb for my sister's sangeet and got asked about it all night. The packaging felt like a gift.”</p><footer><strong>Riya M.</strong><span>Crystal Garden Hair Comb</span></footer></article>
+            <article class="review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Satin scrunchies are now the only ones I sleep in. No creases in the morning and they don't slip.”</p><footer><strong>Meher K.</strong><span>Blush Satin Scrunchie</span></footer></article>
+            <article class="review"><div class="stars" aria-label="4 out of 5 stars">★★★★☆</div><p>“The pearl slide pins are dainty and well made. I bought the set of three and wear them to work every day.”</p><footer><strong>Tanvi P.</strong><span>Pearl Slide Hair Pin</span></footer></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter" id="newsletter" aria-labelledby="newsTitle">
+      <div class="newsletter__pearls" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="container newsletter__inner">
+        <h2 class="display reveal-words" id="newsTitle">Stay in <em>Style.</em></h2>
+        <p class="reveal">Discover new arrivals, styling inspiration and exclusive updates from AURELLE.</p>
+        <form class="newsletter__form" id="newsForm" novalidate>
+          <label for="newsEmail" class="sr-only">Email address</label>
+          <input type="email" id="newsEmail" placeholder="Your email address" autocomplete="email" required />
+          <span class="newsletter__underline"></span>
+          <button type="submit" class="btn btn--dark magnetic" data-cursor="Join"><span>Subscribe</span></button>
+        </form>
+        <p class="newsletter__msg" id="newsMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="eyebrow"><span class="line"></span>Contact</p>
+          <h2 class="display display--light" id="contactTitle">Let's Make Every Detail <em>Beautiful.</em></h2>
+          <ul class="contact__list">
+            <li><span>Studio</span>AURELLE – The Art of Hair<br />Mumbai, Maharashtra, India</li>
+            <li><span>Email</span><a href="mailto:hello@aurellehair.com">hello@aurellehair.com</a></li>
+            <li><span>Phone</span><a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li><span>Instagram</span><a href="https://instagram.com/aurelle.hair" target="_blank" rel="noopener">@aurelle.hair</a></li>
+          </ul>
+          <p class="contact__note">Demo contact details — replace before launch.</p>
+        </div>
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="field"><input id="cName" name="name" type="text" placeholder=" " required autocomplete="name" /><label for="cName">Name</label><span class="field__err"></span></div>
+          <div class="field"><input id="cEmail" name="email" type="email" placeholder=" " required autocomplete="email" /><label for="cEmail">Email</label><span class="field__err"></span></div>
+          <div class="field"><input id="cPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" pattern="[0-9+\s\-]{8,16}" /><label for="cPhone">Phone (optional)</label><span class="field__err"></span></div>
+          <div class="field"><input id="cSubject" name="subject" type="text" placeholder=" " required /><label for="cSubject">Subject</label><span class="field__err"></span></div>
+          <div class="field field--full"><textarea id="cMsg" name="message" rows="4" placeholder=" " required minlength="10"></textarea><label for="cMsg">Message</label><span class="field__err"></span></div>
+          <button type="submit" class="btn btn--gold magnetic field--full" data-cursor="Send"><span>Send Message</span></button>
+          <p class="contact__msg" id="contactMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__cols">
+      <div class="footer__brand">
+        <a href="#top" class="logo" aria-label="AURELLE home">
+          <svg class="logo__mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="url(#goldGrad)" stroke-width="2" /><path d="M60 26 L84 90 M60 26 L36 90 M45 69 H75" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round" /><circle cx="60" cy="26" r="6" fill="#F8F2E9" /></svg>
+          <span class="logo__text"><strong>AURELLE</strong><small>The Art of Hair</small></span>
+        </a>
+        <p>Luxury hair accessories, thoughtfully designed in Mumbai.</p>
+      </div>
+      <nav aria-label="Quick links"><h4>Quick Links</h4><a href="#top">Home</a><a href="#philosophy">About</a><a href="#collections">Collections</a><a href="#bestsellers">Best Sellers</a><a href="#contact">Contact</a></nav>
+      <nav aria-label="Collections"><h4>Collections</h4><a href="#collections">Claw Clips</a><a href="#collections">Scrunchies</a><a href="#collections">Hair Pins</a><a href="#collections">Barrettes</a><a href="#collections">Hair Bows</a><a href="#collections">Headbands</a></nav>
+      <nav aria-label="Customer support"><h4>Customer Support</h4><a href="#contact">Contact Us</a><a href="#">Shipping Policy</a><a href="#">Returns &amp; Exchanges</a><a href="#">Privacy Policy</a></nav>
+      <nav aria-label="Social"><h4>Social</h4><a href="https://instagram.com/aurelle.hair" target="_blank" rel="noopener">Instagram</a><a href="#" rel="noopener">Pinterest</a><a href="#" rel="noopener">Facebook</a></nav>
+    </div>
+    <div class="footer__word" id="footerWord" aria-hidden="true">
+      <span>AURELLE</span>
+      <canvas id="footerPearls"></canvas>
+    </div>
+    <div class="container footer__bottom">
+      <p>© 2026 AURELLE. All Rights Reserved.</p>
+      <button class="to-top magnetic" id="toTop" aria-label="Back to top" data-cursor="Top">
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ============ BAG DRAWER ============ -->
+  <div class="bag" id="bag" aria-hidden="true">
+    <div class="bag__scrim" data-close-bag></div>
+    <aside class="bag__panel" role="dialog" aria-modal="true" aria-labelledby="bagTitle">
+      <header class="bag__head"><h2 id="bagTitle">Your Bag</h2><button class="icon-btn" data-close-bag aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button></header>
+      <ul class="bag__items" id="bagItems"></ul>
+      <footer class="bag__foot">
+        <p class="bag__row"><span>Subtotal</span><strong id="bagTotal">₹0</strong></p>
+        <p class="bag__ship" id="bagShip"></p>
+        <div class="bag__bar" aria-hidden="true"><span id="bagBar"></span></div>
+        <button class="btn btn--gold btn--full" id="checkoutBtn"><span>Checkout (demo)</span></button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ============ QUICK VIEW ============ -->
+  <div class="modal" id="quickView" aria-hidden="true">
+    <div class="modal__scrim" data-close-modal></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="qvName">
+      <button class="icon-btn modal__close" data-close-modal aria-label="Close quick view"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      <div class="modal__media crop spot" id="qvMedia"><img src="../aurelle-hair-website/assets/img/hero-hair-accessories.png" alt="" /></div>
+      <div class="modal__body">
+        <p class="eyebrow eyebrow--dark" id="qvCat"></p>
+        <h3 id="qvName"></h3>
+        <p class="modal__price" id="qvPrice"></p>
+        <p id="qvDesc"></p>
+        <ul class="modal__specs" id="qvSpecs"></ul>
+        <button class="btn btn--dark" id="qvAdd"><span>Add to Bag</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/animations.js" defer></script>
+  <script type="module" src="assets/js/three-scene.js"></script>
+</body>
+</html>
