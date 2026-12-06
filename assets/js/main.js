@@ -20,7 +20,7 @@
 
   // Campaign render (1536×1024) – every product shot is an HD crop of this image.
   // For a standalone deploy, copy it to assets/img/ and update this path + index.html.
-  const IMG = '../aurelle-hair-website/assets/img/hero-hair-accessories.png';
+  const IMG = 'assets/img/hero-hair-accessories.png';
   const px = (id, w = 1200) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
   const inr = (n) => '₹' + n.toLocaleString('en-IN');
 
